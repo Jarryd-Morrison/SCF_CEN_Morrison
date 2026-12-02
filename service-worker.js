@@ -67,11 +67,11 @@ self.addEventListener('fetch', (event) => {
                 });
             })
             .catch(() => {
-                // Return offline page for navigation requests
-                if (event.request.mode === 'navigate') {
-                    return caches.match('./offline-page.html')icon: '/DeshCapstone.png'icon: '/DeshCapstone.png';
-                }
-            })
+    // Return offline page for navigation requests
+    if (event.request.mode === 'navigate') {
+        return caches.match('./offline-page.html');
+    }
+})
     );
 });
 
@@ -87,7 +87,7 @@ self.addEventListener('push', (event) => {
     const options = {
         body: event.data ? event.data.text() : 'New message received',
         icon: './DeshCapstone.png',
-        badge: './DeshCapstone.png'
+        badge: './DeshCapstone.png',
         vibrate: [100, 50, 100],
         data: {
             dateOfArrival: Date.now(),
