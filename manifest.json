@@ -1,19 +1,19 @@
 {
     "name": "Morrison Draw & Chat PWA",
     "short_name": "MorrisonDrawChat",
-    "start_url": "/index.html",
+    "start_url": "./index.html",
     "scope": "./",
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#317EFB",
     "icons": [
         {
-            "src": "DeshCapstone.png",
+            "src": "./DeshCapstone.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "icons/icon-512x512.png",
+            "src": "./icons/icon-512x512.png",
             "sizes": "512x512",
             "type": "image/png"
         }
