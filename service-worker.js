@@ -1,14 +1,14 @@
 // service-worker.js
-const CACHE_NAME = 'drawchat-v1';
+const CACHE_NAME = 'morrison-drawchat-v1';
 const ASSETS_TO_CACHE = [
-    '/',
-    '/index.html',
-    '/styles.css',
-    '/app.js',
-    '/manifest.json',
-    '/offline-page.html',
-    '/DeshCapstone.png'
- 
+    './',
+    './index.html',
+    './styles.css',
+    './app.js',
+    './manifest.json',
+    './offline-page.html',
+    './DeshCapstone.png',
+    './icons/icon-512x512.png'
 ];
 
 // Install event
@@ -69,7 +69,7 @@ self.addEventListener('fetch', (event) => {
             .catch(() => {
                 // Return offline page for navigation requests
                 if (event.request.mode === 'navigate') {
-                    return caches.match('/offline-page.html');
+                    return caches.match('./offline-page.html')icon: '/DeshCapstone.png'icon: '/DeshCapstone.png';
                 }
             })
     );
@@ -86,8 +86,8 @@ self.addEventListener('sync', (event) => {
 self.addEventListener('push', (event) => {
     const options = {
         body: event.data ? event.data.text() : 'New message received',
-        icon: '/DeshCapstone.png',
-        badge: '/icons/icon-72x72.png',
+        icon: './DeshCapstone.png',
+        badge: './DeshCapstone.png'
         vibrate: [100, 50, 100],
         data: {
             dateOfArrival: Date.now(),
@@ -106,7 +106,7 @@ self.addEventListener('push', (event) => {
     };
 
     event.waitUntil(
-        self.registration.showNotification('DeshDrawChat', options)
+        self.registration.showNotification('MorrisonDrawChat', options)
     );
 });
 
@@ -116,7 +116,7 @@ self.addEventListener('notificationclick', (event) => {
 
     if (event.action === 'explore') {
         event.waitUntil(
-            clients.openWindow('/')
+            clients.openWindow('./')
         );
     }
 });
