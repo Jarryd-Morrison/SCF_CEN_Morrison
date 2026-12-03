@@ -234,7 +234,7 @@ class MessagingApp {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer API-KEY-HERE`
+                    'Authorization': `Bearer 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`
                 },
                 body: JSON.stringify({
                     model: "gpt-4o-mini",
